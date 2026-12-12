@@ -1,0 +1,1 @@
+import fs from'fs';let f=s=>s.trim().split(/\s+/).slice(1).map(x=>x.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n');if(fs.existsSync('/input')){try{fs.mkdirSync('/output')}catch{}for(let n of fs.readdirSync('/input'))if(n.endsWith('.in'))fs.writeFileSync('/output/'+n.slice(0,-3)+'.out',f(fs.readFileSync('/input/'+n,'utf8')))}else console.log(f(fs.readFileSync(0,'utf8')))
